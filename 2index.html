@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>গোপন তথ্য স্ক্যানার v2.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0f0f1a;
+            color: #00ffff;
+            font-family: 'Hind Siliguri', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff0055;
+            text-shadow: 0 0 15px #ff0055;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            background: #161625;
+            padding: 30px;
+            border: 2px solid #00ffff;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #232336;
+            color: #fff;
+            border: 1px solid #00ffff;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        button {
+            background: linear-gradient(45deg, #00ffff, #0088ff);
+            color: #000;
+            border: none;
+            padding: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            min-height: 80px;
+            color: #ffd700; /* গোল্ডেন কালার */
+            text-shadow: 0 0 5px #ffd700;
+            display: none;
+            line-height: 1.5;
+            border-top: 1px dashed #555;
+            padding-top: 20px;
+        }
+
+        .loader {
+            border: 5px solid #232336;
+            border-top: 5px solid #ff0055;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🕵️ সত্য সন্ধানী AI</h1>
+        <p>বন্ধুদের আসল রূপ দেখতে নিচের তালিকা থেকে নাম সিলেক্ট করুন:</p>
+        
+        <select id="victimName">
+            <option value="" disabled selected>-- নাম বাছুন --</option>
+            <option value="Risan">রিসান (Risan)</option>
+            <option value="Shad">শাদ (Shad)</option>
+            <option value="Faysal">ফয়সাল (Faysal)</option>
+            <option value="Shanta">শান্তা (Shanta)</option>
+            <option value="Bithi">বীথি (Bithi)</option>
+            <option value="Rafia">রাফিয়া (Rafia)</option>
+            <option value="Kotha">কথা (Kotha)</option>
+        </select>
+
+        <button onclick="scanSoul()">স্ক্যান শুরু করুন</button>
+
+        <div class="loader" id="loader"></div>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function scanSoul() {
+            const name = document.getElementById('victimName').value;
+            const resultDiv = document.getElementById('result');
+            const loader = document.getElementById('loader');
+
+            if (!name) {
+                alert("দয়া করে আগে একটি নাম সিলেক্ট করুন!");
+                return;
+            }
+
+            // আগের রেজাল্ট লুকান এবং লোডার দেখান
+            resultDiv.style.display = 'none';
+            loader.style.display = 'block';
+
+            // মজার জোকস এর ডাটাবেজ (আপনি চাইলে এই লাইনগুলো এডিট করতে পারেন)
+            const roasts = {
+                "Risan": "⚠️ গোপন তথ্য: রিসান রাতে ঘুমানোর আগে আয়নার সামনে দাঁড়িয়ে নিজেকে 'সুপারহিরো' ভাবে এবং পোজ দেয়।",
+                "Shad": "⚠️ গোপন তথ্য: শাদের ব্রাউজার হিস্ট্রি চেক করলে দেখা যাবে সে সার্চ করে 'কিভাবে পড়াশোনা না করে বড়লোক হওয়া যায়'।",
+                "Faysal": "⚠️ সতর্কবার্তা: ফয়সাল আসলে ভিনগ্রহের প্রাণী (Alien)। ভুল করে স্পেসশিপ থেকে বাংলাদেশে পড়ে গেছে।",
+                "Shanta": "⚠️ ব্রেকিং নিউজ: শান্তা মনে করে তার গলা অনেক সুন্দর, কিন্তু সে গান গাইলে কাকও অজ্ঞান হয়ে যায়।",
+                "Bithi": "⚠️ গোপন তথ্য: বীথি সবার সামনে ডায়েট করার নাটক করে, কিন্তু লুকিয়ে লুকিয়ে সবার টিফিন খেয়ে ফেলে।",
+                "Rafia": "⚠️ সিস্টেম এরর: রাফিয়ার মস্তিষ্কে স্ক্যান করার মতো কোনো বুদ্ধি খুঁজে পাওয়া যায়নি। ব্রেন ১০০% ফাঁকা।",
+                "Kotha": "⚠️ গোপন তথ্য: 'কথা'র পেটে কোনো কথা থাকে না। সে সিক্রেট এজেন্ট হওয়ার চেষ্টা করছে কিন্তু সব বলে দেয়।"
+            };
+
+            // ৩ সেকেন্ড লোডিং এর নাটক
+            setTimeout(() => {
+                loader.style.display = 'none';
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = roasts[name];
+            }, 3000); 
+        }
+    </script>
+
+</body>
+</html>
